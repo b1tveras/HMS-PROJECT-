@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareSync | Premium Hospital Management System</title>
+    <!-- Google Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="dark-theme">
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="brand">
+                <span class="material-icons-round brand-icon">local_hospital</span>
+                <h2>CareSync</h2>
+            </div>
+            
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active" data-section="dashboard">
+                    <span class="material-icons-round">dashboard</span>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="nav-item" data-section="patients">
+                    <span class="material-icons-round">people</span>
+                    <span>Patients</span>
+                </a>
+                <a href="#" class="nav-item" data-section="analytics">
+                    <span class="material-icons-round">analytics</span>
+                    <span>Analytics</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="theme-toggle" id="themeToggleBtn">
+                    <span class="material-icons-round">light_mode</span>
+                    <span>Light Mode</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="top-header">
+                <div class="header-title">
+                    <h1 id="pageTitle">Dashboard</h1>
+                    <p id="currentDateText">Welcome back, Administrator</p>
+                </div>
+                <div class="user-profile">
+                    <div class="profile-info">
+                        <span class="profile-name">Dr. Alex Mercer</span>
+                        <span class="profile-role">Chief Administrator</span>
+                    </div>
+                    <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=150&q=80" alt="Profile" class="profile-avatar">
+                </div>
+            </header>
+
+            <!-- Dashboard Section -->
+            <section id="dashboard-section" class="content-section active">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon-wrapper blue">
+                            <span class="material-icons-round">groups</span>
+                        </div>
+                        <div class="stat-details">
+                            <h3>Total Patients</h3>
+                            <h2 id="statTotalPatients">0</h2>
+                            <p class="stat-trend"><span class="trend-up"><span class="material-icons-round">trending_up</span> +12%</span> this month</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon-wrapper emerald">
+                            <span class="material-icons-round">personal_injury</span>
+                        </div>
+                        <div class="stat-details">
+                            <h3>Admissions</h3>
+                            <h2 id="statActiveAdmissions">0</h2>
+                            <p class="stat-trend">Currently admitted in ward</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon-wrapper orange">
+                            <span class="material-icons-round">query_stats</span>
+                        </div>
+                        <div class="stat-details">
+                            <h3>Avg Patient Age</h3>
+                            <h2 id="statAverageAge">0</h2>
+                            <p class="stat-trend">Years of age</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon-wrapper purple">
+                            <span class="material-icons-round">medical_services</span>
+                        </div>
+                        <div class="stat-details">
+                            <h3>Active Doctors</h3>
+                            <h2 id="statTotalDoctors">0</h2>
+                            <p class="stat-trend">Assigned to cases</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-charts-grid">
+                    <div class="dashboard-panel main-panel">
+                        <div class="panel-header">
+                            <h3>Recent Admissions</h3>
+                            <button class="btn btn-outline btn-sm" onclick="switchSection('patients')">View All</button>
+                        </div>
+                        <div class="panel-body">
+                            <div class="table-container minimal">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Patient</th>
+                                            <th>Age / Gender</th>
+                                            <th>Disease</th>
+                                            <th>Doctor</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="recentPatientsTableBody">
+                                        <!-- Populated via JS -->
+                                        <tr>
+                                            <td colspan="5" class="text-center">Loading admissions...</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-panel side-panel">
+                        <div class="panel-header">
+                            <h3>Quick Actions</h3>
+                        </div>
+                        <div class="panel-body quick-actions-container">
+                            <button class="action-btn" onclick="openPatientModal()">
+                                <div class="action-icon blue">
+                                    <span class="material-icons-round">person_add</span>
+                                </div>
+                                <div class="action-info">
+                                    <h4>Register Patient</h4>
+                                    <p>Add new admission details</p>
+                                </div>
+                            </button>
+
+                            <button class="action-btn" onclick="switchSection('patients')">
+                                <div class="action-icon emerald">
+                                    <span class="material-icons-round">manage_search</span>
+                                </div>
+                                <div class="action-info">
+                                    <h4>Manage Patients</h4>
+                                    <p>Search, edit, or release records</p>
+                                </div>
+                            </button>
+
+                            <button class="action-btn" onclick="switchSection('analytics')">
+                                <div class="action-icon purple">
+                                    <span class="material-icons-round">insert_chart</span>
+                                </div>
+                                <div class="action-info">
+                                    <h4>View Insights</h4>
+                                    <p>Demographics & department stats</p>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Patients Section -->
+            <section id="patients-section" class="content-section">
+                <div class="search-filter-panel">
+                    <div class="search-box">
+                        <span class="material-icons-round">search</span>
+                        <input type="text" id="patientSearchInput" placeholder="Search patients by name, doctor, or disease...">
+                    </div>
+                    <div class="filters-container">
+                        <select id="bloodGroupFilter">
+                            <option value="">All Blood Groups</option>
+                            <option value="A+">A+</option>
+                            <option value="A-">A-</option>
+                            <option value="B+">B+</option>
+                            <option value="B-">B-</option>
+                            <option value="AB+">AB+</option>
+                            <option value="AB-">AB-</option>
+                            <option value="O+">O+</option>
+                            <option value="O-">O-</option>
+                        </select>
+                        <select id="genderFilter">
+                            <option value="">All Genders</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Other">Other</option>
+                        </select>
+                        <button class="btn btn-primary" onclick="openPatientModal()">
+                            <span class="material-icons-round">add</span>
+                            <span>Register Patient</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="dashboard-panel">
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Patient Details</th>
+                                    <th>Age/Gender</th>
+                                    <th>Blood Group</th>
+                                    <th>Admitted For</th>
+                                    <th>Assigned Doctor</th>
+                                    <th>Phone / Contact</th>
+                                    <th>Admitted Date</th>
+                                    <th class="text-right">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="patientsTableBody">
+                                <!-- Populated dynamically -->
+                                <tr>
+                                    <td colspan="8" class="text-center">Loading patient registry...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="registry-footer">
+                        <p id="registryCountText">Showing 0 patients</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Analytics Section -->
+            <section id="analytics-section" class="content-section">
+                <div class="analytics-grid">
+                    <div class="dashboard-panel">
+                        <div class="panel-header">
+                            <h3>Blood Group Distribution</h3>
+                        </div>
+                        <div class="panel-body flex-center">
+                            <div class="chart-container-wrapper">
+                                <div class="svg-chart-wrapper" id="bloodChartWrapper">
+                                    <!-- Rendered dynamically -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-panel">
+                        <div class="panel-header">
+                            <h3>Age Demographics</h3>
+                        </div>
+                        <div class="panel-body flex-center">
+                            <div class="chart-container-wrapper">
+                                <div class="svg-chart-wrapper" id="ageChartWrapper">
+                                    <!-- Rendered dynamically -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Register/Edit Patient Modal -->
+    <div class="modal-backdrop" id="patientModal">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h3 id="modalTitle">Register New Patient</h3>
+                <button class="close-btn" onclick="closePatientModal()">
+                    <span class="material-icons-round">close</span>
+                </button>
+            </div>
+            <form id="patientForm" onsubmit="savePatient(event)">
+                <input type="hidden" id="patientIdInput">
+                <div class="modal-body">
+                    <div class="form-grid">
+                        <div class="form-group full-width">
+                            <label for="formPatientName">Patient Full Name <span class="required">*</span></label>
+                            <input type="text" id="formPatientName" placeholder="e.g. John Doe" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="formAge">Age <span class="required">*</span></label>
+                            <input type="number" id="formAge" min="1" placeholder="e.g. 35" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="formGender">Gender</label>
+                            <select id="formGender">
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="formBloodGroup">Blood Group</label>
+                            <select id="formBloodGroup">
+                                <option value="A+">A+</option>
+                                <option value="A-">A-</option>
+                                <option value="B+">B+</option>
+                                <option value="B-">B-</option>
+                                <option value="AB+">AB+</option>
+                                <option value="AB-">AB-</option>
+                                <option value="O+">O+</option>
+                                <option value="O-">O-</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="formAdmissionDate">Admission Date</label>
+                            <input type="date" id="formAdmissionDate">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="formDoctorName">Assigned Doctor <span class="required">*</span></label>
+                            <input type="text" id="formDoctorName" placeholder="e.g. Dr. House" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="formPhoneNumber">Phone Number <span class="required">*</span></label>
+                            <input type="tel" id="formPhoneNumber" placeholder="e.g. +1 555 0199" required>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label for="formDisease">Diagnosed Disease / Symptom</label>
+                            <input type="text" id="formDisease" placeholder="e.g. Acute Appendicitis">
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label for="formAddress">Residential Address</label>
+                            <textarea id="formAddress" rows="3" placeholder="e.g. 123 Health Ave, Suite 4"></textarea>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline" onclick="closePatientModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="saveButton">
+                        <span class="material-icons-round">check</span>
+                        <span>Save Record</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Patient Detail Modal -->
+    <div class="modal-backdrop" id="detailModal">
+        <div class="modal-container detail-modal-container">
+            <div class="modal-header">
+                <h3>Patient Medical Case details</h3>
+                <button class="close-btn" onclick="closeDetailModal()">
+                    <span class="material-icons-round">close</span>
+                </button>
+            </div>
+            <div class="modal-body" id="detailModalContent">
+                <!-- Populated via JS -->
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="closeDetailModal()">Close Details</button>
+                <button class="btn btn-primary" id="editFromDetailBtn">
+                    <span class="material-icons-round">edit</span>
+                    <span>Edit Record</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success/Error Toast Notifications -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
